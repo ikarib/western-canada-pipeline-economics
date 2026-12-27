@@ -214,7 +214,7 @@ The tree has only five steps and the regression restricts continuation curvature
 
 ### 40. What closes the economy?
 
-Five industries each produce 100 units. Household factor income finances proportional tax and private expenditure. Government spends all receipts. World prices are the numeraire w. External balance follows from domestic clearing and exhausted budgets. The benchmark SAM is invented for pedagogy.
+The 2023 Canadian benchmark fixes real public spending, investment, labour and the external deficit in world units. Household transfers and saving balance the budgets. Foreign prices anchor the numeraire. Compare sector-specific capital with a common rental rate under mobility.
 
 ### 41. How do supply and trade respond?
 
@@ -222,7 +222,7 @@ Fixed intermediate coefficients combine with Cobb-Douglas value added. The impor
 
 ### 42. What does a productivity shock mean?
 
-A two percent transport productivity increase scales down all input requirements per unit. A binding corridor expansion instead changes a capacity rent. The former affects every transport user. Neither this economy nor its equivalent variation is calibrated to the Canadian national accounts.
+A two percent transport productivity increase scales down all input requirements per unit. A binding corridor expansion instead changes a capacity rent. The former affects every transport user. Statistics Canada table 36-10-0478-01 anchors flows. The shock is hypothetical and covers crude and other pipelines.
 
 ## Forecasts and the decision boundary
 
@@ -244,6 +244,20 @@ Verify nominations, financing terms, grade-specific marine bids and alternative 
 
 Its public README separates retrieval, faithfulness and numeric tests. The local implementation uses BM25 and returns original passages. Check document, version, physical page, currency and quantity against a manual answer key. Measure recall at three and reciprocal rank separately from answer support. Missing evidence and obsolete decisions need explicit negative cases.
 
+## Questions on the empirical extension
+
+### 47. How can an asset with negative historical NPV be worth keeping?
+
+Compare the decision dates. With 8% nominal discounting, including the build gives an end-2018 shortfall of C$3.87 billion. At end-2025 the direct construction draws are sunk. Remaining incremental cash has positive present value of C$27.78 billion against continued legacy service. Neither number identifies a fair equity price. A transaction would require a valuation of the full system and adjustments for liabilities.
+
+### 48. Why use aggregate committed revenue instead of multiplying the tariff by all deliveries?
+
+TMC reports remaining obligations on the committed book. Term, origin, delivery point and volume determine posted rates. Billing may survive temporary underutilization. Adding the full tariff to committed obligations would double count fixed charges. I estimate residual fee income separately and show a sensitivity to crowding out premium spot service. I would request the renewal schedule and mix of make-up barrels before relying on that sensitivity.
+
+### 49. What did you actually calibrate?
+
+Domestic make shares allocate products to industries. The supply-use accounts identify input intensities and benchmark expenditure shares. Factor payments and trade values then pin down calibrated shares at unit prices. A successful replication tests consistency. It says little about elasticities or the distribution of congestion rents. I vary capital mobility and substitution separately and report the external residual as an independent check.
+
 ## Five-minute presentation script
 
 **0 to 1 minute**  Imagine we have to decide whether to commit to another increment of westbound capacity. I would start by asking who receives the next dollar. A producer wants an improved netback, a shipper wants competitive delivered cost, and a pipeline investor needs a contractual revenue stream. These measures may move in different directions. The May 2024 expansion offers an opportunity to test the difference. The nameplate addition was 590 thousand barrels a day. Let me show you what actually moved.
@@ -252,9 +266,9 @@ Its public README separates retrieval, faithfulness and numeric tests. The local
 
 **2 to 3 minutes**  I estimated a monthly intervention model. The benchmark includes persistence, global prices and seasonal effects. Adding a second lag addresses much of the serial dependence. The estimated immediate discount reduction is less than a dollar per barrel and the interval includes zero. I would ask for comparable heavy market quotes, refinery schedules and shipper data before making a stronger claim. There is another difficulty. Alternative heavy grades may themselves have repriced when Canadian producers gained access to international buyers.
 
-**3 to 4 minutes**  Now switch to the allocation model. Restrict the Pacific route and the origin price falls until other routes and lower supply clear the market. The shadow price measures the gain from relaxing a binding limit. At the assumed reference allocation there is slack after expansion. Another increment has no static marginal value there. We can stress that result with supply growth. Even when producers gain, project cash flows still depend on billing. The screen needs a little over ten and a half Canadian dollars per barrel at assumed utilization.
+**3 to 4 minutes**  Now switch to the allocation model. Restrict the Pacific route and the origin price falls until other routes and lower supply clear the market. The shadow price measures the gain from relaxing a binding limit. At the assumed reference allocation there is slack after expansion. Another increment has no static marginal value there. We can stress that result with supply growth. Even when producers gain, project cash flows still depend on billing. I get a 6.65% nominal IRR for TMX in hindsight using issuer accounts and projected renewals. The separate future addition needs a little over ten and a half Canadian dollars per barrel at assumed utilization.
 
-**4 to 5 minutes**  I would defer an unconditional commitment under these assumptions. The next decision is how much to spend learning about firm reservations and lower-cost debottlenecking. Uncertainty creates a reason to wait if the opportunity survives. It also creates a cost if a competitor secures the demand first. I would take the option result as a prompt for that commercial discussion. Finally, for a public investment appraisal I would consolidate domestic transfers and model factor displacement. I have tested the accounting on a small example economy. A national estimate requires a calibrated Canadian benchmark and a defensible transportation shock.
+**4 to 5 minutes**  I would defer an unconditional commitment under these assumptions. The next decision is how much to spend learning about firm reservations and lower-cost debottlenecking. Uncertainty creates a reason to wait if the opportunity survives. It also creates a cost if a competitor secures the demand first. I would take the option result as a prompt for that commercial discussion. Finally, for a public investment appraisal I would consolidate domestic transfers and model factor displacement. Both capital closures reproduce the 2023 Canadian accounts in the five-sector model. A two percent nationwide pipeline productivity shock yields about C$175 million of welfare. Translating TMX capacity into a credible corridor shock is still open.
 
 ## Fifteen-minute technical outline
 

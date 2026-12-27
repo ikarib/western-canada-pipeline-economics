@@ -38,7 +38,7 @@ function band(s,row,end,values){
  val(s,'A'+row,'x')
  get(s,'A'+row).format.font={...font,color:'#CEDADD'}
 }
-const d=sheet('Dashboard','Incremental pipeline investment in real CAD millions','F',24)
+const d=sheet('Dashboard','Pipeline investment in CAD millions','F',32)
 const a=sheet('Assumptions','Hypothetical addition at the investment date','E',21)
 const f=sheet('Forecast','Annual unlevered cash flows and illustrative cost recovery in CAD millions','P',61)
 const h=sheet('History','Monthly Trans Mountain system data from the CER','D',215)
@@ -74,7 +74,7 @@ val(f,'E7','IRR')
 formula(f,'F6','IF(Assumptions!C18="Ready",SUM(P21:P61),"Revise inputs")')
 formula(f,'F7','IF(Assumptions!C18="Ready",IFERROR(IRR(O21:O61),"n.a."),"Revise inputs")')
 get(f,'F7').setNumberFormat(pct)
-band(d,5,'C',['Owner return','Estimate'])
+band(d,5,'C',['Future addition (real)','Estimate'])
 for(const [r,label,ref] of [[6,'NPV (C$M)','F6'],[7,'IRR','F7'],[8,'Real hurdle','C13'],[9,'Unit toll (C$/bbl)','C10']]){
  val(d,'B'+r,label);formula(d,'C'+r,'Forecast!'+ref)
 }
@@ -107,16 +107,75 @@ get(k,'B6:E14').values=risk.map(([s,...v])=>[s,...v.map(Number)])
 get(k,'C7:E7').setNumberFormat(pct)
 val(k,'B16','Negative is the loss probability. ES5 is mean NPV in the worst 5% of paths.')
 val(k,'B17','Python simulation with seed 42. MCSE measures precision of the mean.')
+// Historical TMC book is deliberately separate from the prospective real-dollar model.
+const owner=sheet('TMX','Trans Mountain expansion in nominal CAD millions','S',64)
+const raw=sheet('Disclosures','TMC and model inputs by year in nominal CAD millions','N',63)
+const annual=await csv('tmx_annual')
+const names=['Year','Build','Firm','Renewal','Extra firm','Fee','Regulatory','Other','Operations','Legacy EBITDA','Maintenance','Legacy capex','Closure']
+band(raw,10,'N',names)
+val(raw,'B5','Annual components from the baseline Python reconstruction. TMC consolidated operating history covers 2024 and 2025.')
+val(raw,'B6','2018 to 2020 are timing proxies. Values from 2026 are projections. The legacy comparator is modelled throughout.')
+val(raw,'B7','Sources: TMC management reports 2020 pp. 3, 9, 2022 and 2023 p. 10, 2025 pp. 5 to 10 and Q1 2026 p. 10.')
+val(raw,'B8','TMC 2025 statements pp. 19, 20, 23 and Interim Tariff 123 pp. 2 to 6. See configs/history.yaml for the allocation.')
+const end=annual.length+10
+get(raw,'B11:N'+end).values=annual.map(row=>[0,1,2,3,4,5,6,7,8,10,11,12,13].map(j=>Number(row[j])))
+raw.freezePanes.freezeRows(10)
+band(owner,10,'S',[...names,'Pre-tax cash','Tax proxy','Free cash','PV 2018','PV 2025'])
+get(owner,'B11:N'+end).formulas=annual.map((row,i)=>[...'BCDEFGHIJKLMN'].map(col=>'=Disclosures!'+col+(11+i)))
+get(owner,'B11:N'+end).format.font={...font,color:'#008040'}
+get(owner,'O11:S'+end).format.font={...font,color:'#000000'}
+val(owner,'B5','Nominal hurdle')
+val(owner,'B6','Tax rate proxy')
+val(owner,'B7','Legacy business multiplier')
+val(owner,'B8','Years of tax depreciation')
+get(owner,'C5:C8').values=[[.08],[.248],[1],[40]]
+get(owner,'C5:C6').setNumberFormat(pct)
+get(owner,'C5:C8').format.fill='#FFF2C7'
+get(owner,'C5:C8').format.font={...font,color:'#004BCD'}
+val(owner,'E5','2018 NPV')
+val(owner,'E6','2025 forward')
+val(owner,'E7','IRR')
+val(owner,'E8','Annual shield base')
+val(owner,'H5','At end 2018 using later information. No acquisition price or financing costs.')
+val(owner,'H6','Forward incremental PV includes cash from 2026 only.')
+val(owner,'H7','Original contract book. Cash flows after 2025 use model assumptions.')
+val(owner,'H8','Legacy multiplier scales both operating surplus and reinvestment.')
+formula(owner,'F8','IF(C8>0,SUM(C11:C18)/C8,0)')
+formula(owner,'C9','IF(OR(COUNT(C5:C8)<4,MIN(C5:C7)<0,C6>=1,C8<1,INT(C8)<>C8),"Check inputs","Ready")')
+for(let j=11;j<=end;j++){
+ get(owner,'O'+j+':S'+j).formulas=[['SUM(D@:I@)-J@-K@*$C$7-L@+M@*$C$7-C@-N@','MAX(0,SUM(D@:I@)-J@-K@*$C$7-IF(AND(B@>=2024,B@<2024+$C$8),$F$8,0))*$C$6','O@-P@','Q@/(1+$C$5)^(B@-$B$11)','IF(B@>$B$18,Q@/(1+$C$5)^(B@-$B$18),0)'].map(x=>'='+x.replaceAll('@',j))]
+}
+for(const [j,col] of [[5,'R'],[6,'S']])formula(owner,'F'+j,'IF(C9="Ready",SUM('+col+'11:'+col+end+'),"Check inputs")')
+formula(owner,'F7','IF(C9="Ready",IFERROR(IRR(Q11:Q'+end+'),"n.a."),"Check inputs")')
+get(owner,'F5:F6').setNumberFormat(num)
+get(owner,'F7').setNumberFormat(pct)
+owner.freezePanes.freezeRows(10)
+band(d,25,'C',['TMX expansion','Nominal'])
+for(const [j,label] of ['NPV at end 2018 (C$M)','Forward PV at end 2025 (C$M)','Retrospective IRR'].entries()){
+ val(d,'B'+(26+j),label)
+ formula(d,'C'+(26+j),'TMX!F'+(5+j))
+}
+get(d,'C26:C27').setNumberFormat(num)
+get(d,'C28').setNumberFormat(pct)
+val(d,'B30','Hindsight estimates relative to the legacy system. Edit the nominal hurdle on TMX.')
+val(d,'B20','The sensitivity above concerns the hypothetical future addition.')
+console.log((await b.inspect({kind:'table',range:'TMX!E5:F8',include:'values,formulas'})).ndjson)
+
 b.recalculate()
 console.log((await b.inspect({kind:'table',range:'Dashboard!B5:C9',include:'values,formulas'})).ndjson)
 console.log((await b.inspect({kind:'match',searchTerm:'#REF!|#DIV/0!|#VALUE!|#NAME|#NUM!',options:{useRegex:true,maxResults:3}})).ndjson)
-for(const [s,r] of [[d,'A1:F23'],[a,'A1:F22'],[f,'A1:P26'],[h,'A1:D10'],[k,'A1:F18']]){
+for(const [s,r] of [[d,'A1:F31'],[owner,'A1:S20'],[raw,'A1:N21'],[a,'A1:F22'],[f,'A1:P26'],[h,'A1:D10'],[k,'A1:F18']]){
  const img=await b.render({sheetName:s.name,range:r,scale:.78,format:'png'})
  await fs.writeFile('outputs/'+s.name+'.png',new Uint8Array(await img.arrayBuffer()))
 }
 const dest='reports/valuation.xlsx'
 await (await SpreadsheetFile.exportXlsx(b)).save(dest)
 const check=await SpreadsheetFile.importXlsx(await FileBlob.load(dest))
+for(const hurdle of [.06,.1,0,null,.08]){
+ val(check.worksheets.getItem('TMX'),'C5',hurdle)
+ check.recalculate()
+ console.log('hurdle',hurdle,check.worksheets.getItem('Dashboard').getRange('C26:C28').values)
+}
 for(const toll of [9,11,0,null,9]){
  val(check.worksheets.getItem('Assumptions'),'C10',toll)
  check.recalculate()

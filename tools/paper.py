@@ -110,8 +110,79 @@ for ref in [
 ]:
     y = write(y, ref) - 17
 c.showPage()
+
+
+def supplement(i, title, lead, frame, sections):
+    heading(i, title)
+    y = write(650, lead, 12, "Times-Roman") - 13
+    for row in frame.to_string().splitlines():
+        y = write(y, row, 10, "Courier-Bold", "#007E78")
+    for heading_text, body in sections:
+        y = write(y - 20, heading_text, 13, "Helvetica-Bold") - 4
+        y = write(y, body, 12, "Times-Roman")
+    assert y > 42, y
+    c.showPage()
+
+
+h = pd.read_csv("outputs/tmx_scenarios.csv", index_col=0)
+x = h.iloc[[1, 0, 2, 3, 5], :3] / 1000
+x.index = ["6%", "8% reference", "10%", "8% no renewals", "8% reserved 90%"]
+x.columns = ["NPV 2018", "PV 2025", "Pre-tax 2018"]
+supplement(
+    20,
+    "What did the owner buy?",
+    f"Incremental value in nominal C$ billions relative to continued legacy operation. End-2018 values include the build. End-2025 values include remaining flows only. The reference IRR is {h.iloc[0].IRR:.2%}. These scenarios use hindsight and cannot measure the original investment committee's expected return.",
+    x.round(3),
+    [
+        (
+            "Cost and discounting",
+            "TMC reported C$27.2 billion of direct costs through 2023. Add 2024 construction and 2025 spending net of contractor credits for approximately C$28.79 billion through 2025. Including financing in the cash outlay while discounting unlevered flows would charge capital twice. Allocate early costs by gross spending shares and include forecast cleanup in 2026.",
+        ),
+        (
+            "Revenue at risk",
+            "The C$57.317 billion remaining performance obligation at December 2025 anchors contracted revenue. Allocate the tail by active service months and escalation. Assume 80% renewal revenue. Variable and spot charges enter separately. Increasing reservations at fixed throughput can displace premium spot sales. Actual settlement economics require revised pricing and contract details.",
+        ),
+        (
+            "From EBITDA to cash",
+            "Subtract the inflation-adjusted legacy operating margin and incremental sustaining investment. Apply 24.8% to positive incremental EBITDA less straight-line depreciation over 40 years. The tax basis and usable loss pools are uncertain. Annual cash ends in 2063 with zero residual value. At 8%, the sign depends on tax treatment.",
+        ),
+        (
+            "Evidence",
+            "TMC management reports 2020, 2022, 2023, 2025 and Q1 2026, 2025 financial statements pp. 19-20 and Interim Tariff 123. See docs/calibration.md for page references, assumptions and reproduction commands.",
+        ),
+    ],
+)
+n = pd.read_csv("outputs/national_results.csv")
+n = n[(n.sigma == 1) & (n.shock > 0)].copy()
+n["Closure"] = n.mobile.map({True: "Mobile", False: "Specific"})
+supplement(
+    21,
+    "A Canadian benchmark for welfare analysis",
+    "Adapted from Statistics Canada, table 36-10-0478-01, Canada 2023, basic prices. This does not constitute an endorsement by Statistics Canada of this product. Shock is proportional productivity growth in crude and other pipelines. EV and CV are gains in C$ millions. Real wage is an index.",
+    n.set_index("Closure")[["shock", "EV", "CV", "real_wage", "GDP_change_pct"]].round(
+        6
+    ),
+    [
+        (
+            "From products to industries",
+            "Allocate each product by its domestic production shares across five activities. Apply this bridge to imports too, so the synthetic industry mix of foreign supply mirrors domestic output. Retain inventory drawdowns. The 16-account matrix balances through residual household saving and a net payment to government.",
+        ),
+        (
+            "Prices and quantities",
+            "A CES value-added bundle combines capital and labour. Its unit cost and intermediate prices enter fixed cost shares. Divide resource cost by productivity, then add the net output levy. Equate this cost to CET revenue per unit. Armington substitution and export transformation elasticities equal two by assumption. Both endowments are fixed.",
+        ),
+        (
+            "Welfare accounting",
+            "With Cobb-Douglas demand, let Y be disposable spending and B the exact consumer index relative to world prices. EV = Y/B - Y0 and CV = Y - B times Y0 in world units. With fixed investment, public quantities and external balance, consumption bears the adjustment. GDP here excludes final product levies.",
+        ),
+        (
+            "Interpretation",
+            "A free productivity improvement releases inputs across the entire category. TMX used real resources and changed route constraints. Inferring its welfare contribution would require a dated investment path, route exposure, rent ownership and a capacity wedge. Adding owner NPV to EV would mix different experiments.",
+        ),
+    ],
+)
 c.save()
-im = Image.new("RGB", (800, 1040), "white")
+im = Image.new("RGB", (800, 1560), "white")
 with pymupdf.open(path) as d:
     for j, p in enumerate(d):
         pix = p.get_pixmap(matrix=pymupdf.Matrix(0.32, 0.32))

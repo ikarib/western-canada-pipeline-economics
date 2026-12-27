@@ -25,11 +25,31 @@ def demo():
 
 def main():
     p = argparse.ArgumentParser()
-    p.add_argument("action", choices=["download", "validate", "run-all"])
+    p.add_argument(
+        "action", choices=["download", "validate", "run-all", "historical", "calibrate"]
+    )
     p.add_argument("--refresh", action="store_true")
     p.add_argument("--demo", action="store_true")
     p.add_argument("--ml", action="store_true")
+    p.add_argument(
+        "--audit", action="store_true", help="Fetch and verify the TMC source PDFs"
+    )
     a = p.parse_args()
+    from .cge import export as national
+    from .history import export_history
+
+    if a.action == "historical":
+        from .audit import audit
+
+        dest = Path("outputs")
+        dest.mkdir(exist_ok=True)
+        if a.audit or a.refresh:
+            audit(dest, a.refresh)
+        print(export_history(dest))
+        return
+    if a.action == "calibrate":
+        print(national(Path("outputs"), a.refresh, rebuild=True))
+        return
     if a.action == "download":
         download(a.refresh)
         return
@@ -59,13 +79,16 @@ def main():
     from .advanced import economy, option, sam
     from .finance import base
 
-    sam().to_csv(out / "illustrative_sam.csv")
-    economy(0.02)[0].to_csv(out / "cge.csv")
+    if a.demo:
+        sam().to_csv(out / "illustrative_sam.csv")
+        economy(0.02)[0].to_csv(out / "cge.csv")
     pd.Series(option(base)).to_csv(out / "option.csv")
     from .forecast import forecast
 
     forecast(x, out, a.ml)
-    # Extensions
+    if not a.demo:
+        export_history(out)
+        national(out)
 
 
 if __name__ == "__main__":

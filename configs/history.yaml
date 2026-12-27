@@ -1,0 +1,40 @@
+# Historical inputs are nominal C$ millions except percentages and kb/d.
+# IDs and physical PDF pages map to data/metadata/tmx_documents.json.
+construction:
+  cumulative_2023: 27200  # m23 p3 rounded
+  carrying_2023: 4400
+  gross_2020: 6100  # m20 p3, includes financing
+  gross_2019_draw: 1249.307 # m20 p9
+  gross_2020_draw: 3312.009
+  direct: {2021: 5006.140, 2022: 8496.647, 2023: 8272.607, 2024: 1379, 2025: 336} # m22, m23, m25 p10
+  credit_2025: 122
+  carrying_2024: 785
+  cleanup_2026: 300 # m26 p10 forecast
+legacy: {ebitda: 189.203, capital: 108.513} # m23 pp5,10
+# f25 p19 and m25 pp6,7,10
+actual:
+  2024: {firm: 1514, fees: 321, regulatory: -17, ancillary: 64, opex: 536, maintenance: 106, EBITDA: 1346}
+  2025: {firm: 2584, fees: 318, regulatory: 36, ancillary: 66, opex: 694, maintenance: 117, EBITDA: 2310}
+rpo: {2026: 2606, 2027: 2623, 2028: 2696, 2029: 2756, 2030: 2825, thereafter: 43811} # f25 p20
+# t123 pp2-6 tank metered Edmonton to Westridge heavy, CAD/m3
+tariff_fixed: {spot: 83.3033, firm15_small: 75.7303, firm15_large: 70.0505, firm20_small: 68.1573, firm20_large: 63.0455}
+tariff_variable: 5.1274
+# Scenario inputs. No inference about individual shippers.
+assumed:
+  rate: 0.08
+  inflation: 0.02
+  tax: 0.248
+  escalation: 0.025
+  long_share: 0.8
+  renewal: 0.8
+  utilization: 0.90
+  committed: 0.80
+  legacy_scale: 1.0
+  end: 2063
+  early_shift: 0
+  retirement: 0
+  maintenance_2026: 170
+  throughput_2026: 787.5
+  capacity: 890
+  supplied_2025: 761
+  spot_2025: 32

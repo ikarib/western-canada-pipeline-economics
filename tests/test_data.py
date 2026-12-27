@@ -17,6 +17,6 @@ def test_units():
 def test_app():
     a = AppTest.from_file("../app.py", default_timeout=45).run()
     assert not a.exception and len(a.metric) == 4
-    for name in a.radio[0].options[1:]:
-        a.radio[0].set_value(name).run()
+    for name in a.sidebar.radio[0].options[1:]:
+        a.sidebar.radio[0].set_value(name).run()
         assert not a.exception

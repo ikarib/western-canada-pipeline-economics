@@ -1,6 +1,6 @@
 # Economic Valuation of Western Canadian Crude Oil Pipeline Capacity Expansion
 
-**How much does another barrel of market access buy?** This Python research application uses the Trans Mountain expansion to compare observed market changes, conditional price paths and prospective owner returns. Working research release 0.1.0 by [Iskander Karibzhanov](https://github.com/ikarib), Calgary.
+**How much does another barrel of market access buy?** This Python research application uses the Trans Mountain expansion to compare observed market changes, conditional price paths and retrospective and prospective owner returns. Working research release 0.1.0 by [Iskander Karibzhanov](https://github.com/ikarib), Calgary.
 
 [Executive briefing](reports/brief.pdf) · [Methods and evidence](reports/methods.pdf) · [Technical interview guide](docs/interview_preparation.md) · [Evidence and limitations](docs/sources.md) · [Open work](ROADMAP.md)
 
@@ -18,7 +18,11 @@ Equal-weighted monthly averages. Other has 17 and 23 reported months. Totals com
 
 **Attribution remains uncertain.** The raw narrowing of US$6.68/bbl shrinks to $2.79 using all months. A two-lag intervention regression estimates a conditional impact on the discount of −$0.69/bbl (95% HAC interval −$1.86 to +$0.47). The model allows persistent responses. It cannot identify the nationwide causal gain.
 
-**A prospective investment requires its own test.** At 85% utilization a hypothetical 150 kb/d addition breaks even near C$10.52/bbl. The C$9 assumption gives NPV near −C$548 million at 7% real. This is a scenario for a new project. Historical owner returns and Canadian welfare in dollars remain unavailable.
+**TMX owner economics depend on timing.** Reconstructed direct costs through 2025 are about C$28.79bn. Against continuing the legacy system, the model gives a 6.65% nominal IRR. At 8%, hindsight NPV at end-2018 is −C$3.87bn. The remaining incremental cash flows at end-2025 are worth +C$27.78bn excluding sunk costs. Contract renewals, tax and early cost timing are modelled. [Financial and national calibration](docs/calibration.md) · [Excel](reports/valuation.xlsx).
+
+**National welfare requires a separate experiment.** With 2023 Statistics Canada supply and use, a hypothetical 2% productivity gain across crude and other pipelines yields C$172–178m of annual equivalent variation across two capital closures. This cannot establish TMX's welfare effect.
+
+**A prospective investment requires its own test.** At 85% utilization a hypothetical 150 kb/d addition breaks even near C$10.52/bbl. The C$9 assumption gives NPV near −C$548 million at 7% real. This is a scenario for a new project. Median simulated real IRR is 5.44% across 10,000 paths.
 
 ![Executive dashboard](reports/overview.png)
 
@@ -49,6 +53,8 @@ The last command uses installed Edge and loopback port 8537. Generate reports on
 
 ## Architecture
 
+Run `uv run python -m pipeline_economics historical --audit` for page checks against seven issuer PDFs. Run `uv run python -m pipeline_economics calibrate` for the full national supply-use reconstruction (large download). Both models run from frozen inputs in the regular empirical workflow.
+
 The [Excel owner model](reports/valuation.xlsx) opens independently. Change the amber assumptions to recalculate annual cash, cost recovery, IRR and hurdle sensitivities. The risk sheet is a fixed baseline export. Rebuilding the XLSX is optional and uses Node with @oai/artifact-tool available to `node tools/workbook.mjs`. Python and the dashboard work without that package. The dashboard download supplies the baseline workbook, while the CSV reflects the selected inputs.
 
 After collecting the PBO report, run `uv run python -m pipeline_economics.evaluation`. Twenty hand-checked questions and three negative controls test local retrieval. Top-three page hit rate was 95%, mean reciprocal rank 0.875, first-page relevance 80% and literal answer support 90%. All three negatives returned no passages. A toll assumption question missed the relevant page and equity retrieval missed the requested figure. These are in-sample development checks for one public report. No generative model or external API receives queries.
@@ -60,7 +66,8 @@ flowchart LR
   C --> D[Intervention and forecasts]
   C --> E[Illustrative spatial allocation]
   F[Scenario assumptions] --> G[DCF, simulation and option]
-  H[Illustrative SAM] --> I[General equilibrium]
+  T[TMC accounts and tariff] --> V[Nominal TMX owner valuation] --> J
+  H[Statistics Canada 2023 SAM] --> I[General equilibrium]
   D & E & G & I --> J[Research tables and Streamlit]
   K[PBO PDF] --> L[Local BM25 passages]
   L --> J

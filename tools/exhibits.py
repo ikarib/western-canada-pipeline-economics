@@ -4,7 +4,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 
-from pipeline_economics.advanced import economy, option
+from pipeline_economics.advanced import option
 from pipeline_economics.analysis import equilibrium
 from pipeline_economics.finance import base, dcf, metrics
 
@@ -88,8 +88,8 @@ def exhibit(i, c):
     if i == 14:
         pd.DataFrame(
             {
-                k: economy(0.02, m)[0].output - 100
-                for k, m in [("Mobile", True), ("Fixed", False)]
+                k: pd.read_csv(f"outputs/{m}.csv", index_col=0).output_change_pct
+                for k, m in [("Mobile", "mobile"), ("Fixed", "specific")]
             }
         ).plot.bar(ax=ax, color=colors, rot=0)
     if i == 15:

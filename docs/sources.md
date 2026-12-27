@@ -34,8 +34,8 @@ Retrieval treats any listed physical page as relevant and verifies literal passa
 |Endogenous expansion and common shocks|Unstable intervention estimates|Refinery outages, heavy import substitutes, leads and donors|
 |National heavy exports used as supply proxy|Illustrative incidence only|Estimate Western Canadian marketed volumes and contract exposures|
 |Single constrained Pacific arc|Overstates capacity available to one grade|Account for competing products, batching and marine restrictions|
-|Static annual project terms|No historical enterprise valuation|Reconcile capital draws and dated tariff schedules|
-|Synthetic SAM|No Canadian welfare inference|Aggregate Statistics Canada supply-use tables to five sectors, bridge products to industries, allocate taxes, imports and margins, reconcile factor accounts and balance to national totals before solving|
+|[TMX reconstruction](calibration.md)|Legacy, tax and service allocation uncertain|Reconcile to project-only draws, shipper schedules and actual deductions|
+|[2023 national SAM](calibration.md)|Proportional make shares and residual fiscal flows. Nationwide productivity scenario|Identify corridor rent ownership, domestic import use and real construction costs|
 |Nontraded option risk|No unique risk-neutral price|Calibrate risk premia and expiry, refine lattice and compare policies|
 |Single report and keyword matching|Retrieval can miss a controlling order|Review authority, version, exact page and contradicting evidence|
 

@@ -128,10 +128,16 @@ line(
     251,
     "Defer sanction under this case. Seek binding shipper terms, stress renewal risk and compare debottlenecking costs. Reconcile any proposed charges to the CER settlement (C41001, 28 September 2026). A cost-of-service calculation alone cannot establish recoverability.",
 )
-line(173, "Basis of comparison", 15, True, teal)
+h = pd.read_csv(out / "tmx_scenarios.csv", index_col=0).loc["reference"]
+line(187, "TMX hindsight comparison", 15, True, teal)
 line(
-    151,
-    "Hypothetical addition only. C$3.5 billion invested today, two idle years, 25 operating years, 65% committed floor, C$60 million annual operations and C$15 million maintenance, C$80 million closure. Real unlevered cash flows, 24% tax proxy and 7% discount rate. No historical TMX return or national welfare gain is inferred.",
+    165,
+    f"Using TMC reports and a legacy pipeline baseline, estimated expansion NPV at end-2018 is -C${-h.retrospective_2018 / 1000:.2f} billion at 8% nominal. At end-2025, remaining incremental cash flows are worth C${h.forward_2025 / 1000:.2f} billion excluding sunk costs. Both depend on taxes and renewals. See methods, p. 20.",
+    10,
+)
+line(
+    103,
+    "Hypothetical addition only. C$3.5 billion invested today, two idle years, 25 operating years, 65% committed floor, C$60 million annual operations and C$15 million maintenance, C$80 million closure. Real unlevered cash flows, 24% tax proxy and 7% discount rate.",
     10,
 )
 c.showPage()
