@@ -279,3 +279,21 @@ Domestic make shares allocate products to industries. The supply-use accounts id
 - 9–11  Reconcile gross revenue, tolls, taxes and owner cash.
 - 11–13  Compare tail risk, exercise policy and capital mobility.
 - 13–15  Inspect forecast errors and a PBO citation. Close with evidence needed for sanction.
+
+## Further discussion of the decision supplement
+
+### 50. How can the 2017 sanction look attractive while the hindsight NPV is negative?
+
+The May 2017 decision compares remaining costs with prospective service revenue conditional on financing. The later reconstruction values a different set of draws and operating dates. The C$6.2 billion cash estimate excluded spending already made by March. A controlled forecast-error decomposition would align dates and asset boundaries, then switch cost, commissioning, tariff and renewal assumptions one by one. Subtracting the headline NPVs confounds these effects.
+
+### 51. Why is the auction premium an imperfect shadow price?
+
+It averages accepted bids during apportionment. A bidder may pay above the marginal clearing value. I show half-premium sensitivity and distinguish awards from actual deliveries. The premium is an opportunity cost to a marginal shipper. Because the operator refunds collections through shipper credits, treating it as permanent pipeline profit would misstate incidence.
+
+### 52. How can total rent rise as congestion eases?
+
+At a binding limit, rent equals capacity times its shadow price. The derivative is the shadow price plus capacity times the derivative of that price. The first term can dominate locally. In the model a 10 kb/d increase does exactly that. Once the limit is slack the multiplier and scarcity rent vanish. The welfare gain includes resource reallocation and income changes, so adding rent to equivalent variation would double count.
+
+### 53. Does refining the option tree change the exercise opportunities?
+
+Annual rights are fixed while the number of within-year transitions rises. The staged policy compares full investment, waiting and partial exercise carrying a separate continuation claim. The coarse tree misses some relevant price states. I would report the sensitivity across grids and require evidence on incremental construction premiums before making a staging recommendation.

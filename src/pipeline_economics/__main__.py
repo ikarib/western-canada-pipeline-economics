@@ -26,18 +26,42 @@ def demo():
 def main():
     p = argparse.ArgumentParser()
     p.add_argument(
-        "action", choices=["download", "validate", "run-all", "historical", "calibrate"]
+        "action",
+        choices=[
+            "download",
+            "validate",
+            "run-all",
+            "historical",
+            "calibrate",
+            "sanction",
+            "corridor",
+        ],
     )
     p.add_argument("--refresh", action="store_true")
     p.add_argument("--demo", action="store_true")
     p.add_argument("--ml", action="store_true")
     p.add_argument(
-        "--audit", action="store_true", help="Fetch and verify the TMC source PDFs"
+        "--audit",
+        action="store_true",
+        help="Check the historical, corridor or sanction PDF sources",
     )
     a = p.parse_args()
+    from . import corridor, sanction
     from .cge import export as national
     from .history import export_history
 
+    if a.action in ("sanction", "corridor"):
+        dest = Path("outputs")
+        dest.mkdir(exist_ok=True)
+        if a.action == "sanction":
+            if a.audit or a.refresh:
+                sanction.audit(dest, a.refresh)
+            print(sanction.export(dest))
+        else:
+            if a.audit or a.refresh:
+                corridor.audit(dest, a.refresh)
+            print(corridor.export(dest))
+        return
     if a.action == "historical":
         from .audit import audit
 
@@ -76,12 +100,13 @@ def main():
     from .finance import export
 
     export(out)
-    from .advanced import economy, option, sam
+    from .advanced import economy, option, sam, stage_grid
     from .finance import base
 
     if a.demo:
         sam().to_csv(out / "illustrative_sam.csv")
         economy(0.02)[0].to_csv(out / "cge.csv")
+    stage_grid(base).to_csv(out / "stage_grid.csv", index=False)
     pd.Series(option(base)).to_csv(out / "option.csv")
     from .forecast import forecast
 
@@ -89,6 +114,8 @@ def main():
     if not a.demo:
         export_history(out)
         national(out)
+        sanction.export(out)
+        corridor.export(out)
 
 
 if __name__ == "__main__":

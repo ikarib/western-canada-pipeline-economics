@@ -20,3 +20,11 @@ def test_app():
     for name in a.sidebar.radio[0].options[1:]:
         a.sidebar.radio[0].set_value(name).run()
         assert not a.exception
+
+        if (
+            name in ("Financial valuation", "CGE analysis")
+            and not a.sidebar.toggle[0].value
+        ):
+            for option in a.main.radio[0].options:
+                a.main.radio[0].set_value(option).run()
+                assert not a.exception

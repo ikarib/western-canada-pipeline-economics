@@ -140,3 +140,74 @@ def economy(shock=0.0, mobile=True, scale=1.0):
     if not sol.success or m["error"] > 1e-7 or abs(m["external"]) > 1e-5:
         raise RuntimeError("Equilibrium failed")
     return df, m
+
+
+def staged(
+    a: dict,
+    sigma: float = 0.2,
+    steps: int = 52,
+    years: int = 5,
+    first_share: float = 0.5,
+    first_cost: float = 0.45,
+    second_cost: float = 0.65,
+    haircut: float = 0.0,
+) -> dict:
+    """Annual Bermudan rights on an operating PV proxy. Stage two starts no earlier than the next exercise date."""
+    s = (dcf(a).pv.sum() + a["cost"]) * (1 - haircut)
+    if (
+        s <= 0
+        or not 0 < first_share < 1
+        or min(steps, years) < 1
+        or min(first_cost, second_cost, sigma) <= 0
+        or not 0 <= haircut < 1
+    ):
+        raise ValueError("Invalid stage assumptions")
+    k = a["cost"]
+    u = np.exp(sigma / np.sqrt(steps))
+    p = (np.exp(0.02 / steps) - 1 / u) / (u - 1 / u)
+    if not 0 < p < 1:
+        raise ValueError("Invalid transition")
+    discount = np.exp(-0.03 / steps)
+
+    def back(v):
+        return discount * ((1 - p) * v[:-1] + p * v[1:])
+
+    for j in range(years * steps, -1, -1):
+        price = s * u ** (2 * np.arange(j + 1) - j)
+        if j == years * steps:
+            full = remaining = flex = np.zeros_like(price)
+        else:
+            full, remaining, flex = map(back, (full, remaining, flex))
+        if j % steps == 0:
+            stage = first_share * price - first_cost * k + remaining
+            exercise = price - k
+            if j == 0:
+                wait = float(flex[0])
+                action = ["wait", "full", "stage one"][
+                    np.argmax([wait, exercise[0], stage[0]])
+                ]
+            full = np.maximum(full, exercise)
+            flex = np.maximum.reduce([flex, exercise, stage])
+            remaining = np.maximum(
+                remaining, (1 - first_share) * price - second_cost * k
+            )
+    return {
+        "full_only": full.item(),
+        "flexible": flex.item(),
+        "stage_premium": (flex - full).item(),
+        "wait": wait,
+        "stage_now": stage.item(),
+        "full_now": exercise.item(),
+        "action": action,
+    }
+
+
+def stage_grid(a: dict):
+    """Keep annual exercise dates fixed when refining transitions."""
+    return pd.DataFrame(
+        [
+            dict(steps=n, haircut=h, **staged(a, steps=n, haircut=h))
+            for h in [0.0, 0.1, 0.2]
+            for n in [1, 4, 12, 52, 104]
+        ]
+    )

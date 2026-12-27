@@ -1,5 +1,7 @@
 # Two economic questions with different units
 
+The [decision supplement](decision.md) adds a May 2017 information set, a constrained export route and staged investment. This page describes the hindsight valuation and the separate nationwide experiment.
+
 **Is the expansion valuable to its owner?** The owner comparison uses nominal after-tax incremental cash in C$ millions. **How would Canada gain from more efficient pipeline services?** The second experiment uses a 2023 national production network and a hypothetical productivity change. Its welfare metric values a single year's consumption at benchmark prices. Adding these answers would combine different interventions, units and beneficiaries.
 
 ## Reproduction

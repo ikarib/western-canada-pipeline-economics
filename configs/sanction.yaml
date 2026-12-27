@@ -1,0 +1,40 @@
+# C$ millions, kb/d, CAD per barrel. Data available at conditional FID.
+decision:
+  date: 2017-05-25
+  url: https://ir.kindermorgan.com/news/news-details/2017/Kinder-Morgan-Inc-Makes-Final-Investment-Decision-on-Trans-Mountain-Expansion-Project/default.aspx
+  gross: 7400
+  remaining_cash: 6200
+  cash_as_of: 2017-03-31
+  capacity: 890
+  firm: 707.5
+  completion: 2019-12-31
+estimate:
+  date: 2017-03-02
+  archive: https://docs2.cer-rec.gc.ca/ll-eng/llisapi.dll/fetch/2000/90465/92835/552980/4301738/4369664/4369665/4475314/C30694-18_C28631-21_Refiled_Per_CER_Ruling_4_-_July_15_2024_PS_CPM-1.1%28c%29-Part_12_Part2_of_2_-_A9C5G5.pdf?nodeid=4475430&vernum=-2
+  sha256: 6742749c0b2ff91bb0dbda30cb99890bb21f3b2e27ce3b765683d77ae3b2307e
+  # PDF 83-84. Forecast including AFUDC, lump later spending in 2020.
+  through_march: 585.2
+  through_2016: 480
+  spending: [958, 3014, 2618, 348]
+  # Edmonton fixed tolls, 15 small, 15 large, 20 small, 20 large.
+  tolls:
+    Kamloops: [4.11, 3.80, 3.70, 3.42]
+    Burnaby: [5.76, 5.33, 5.18, 4.79]
+    Westridge: [6.32, 5.85, 5.69, 5.26]
+    Sumas: [5.50, 5.09, 4.95, 4.58]
+assumed:
+  routes: {Kamloops: 0.05, Burnaby: 0.15, Westridge: 0.60, Sumas: 0.20}
+  large: 0.5
+  long: 0.75
+  spot_fill: 0.5
+  renewal: 0.5
+  escalation: 0.02
+  fixed_cost: 350
+  sustaining: 50
+  legacy_cash: 150
+  tax: 0.26
+  rate: 0.08
+  life: 30
+  delay: 0
+  overrun: 0.0
+  interim_spend: 0

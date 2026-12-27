@@ -26,6 +26,13 @@ def render(page, x, out):
     if st.button("Reset assumptions"):
         st.session_state.clear()
         st.rerun()
+    investment = ""
+    if i == 4 and out.name == "outputs":
+        investment = st.radio(
+            "Investment",
+            ["May 2017 sanction", "Historical TMX", "Hypothetical addition"],
+            horizontal=True,
+        )
     if i in [0, 1, 8]:
         path = (
             out
@@ -89,14 +96,9 @@ def render(page, x, out):
         st.caption(
             "Price and Pacific shadow in US$/bbl. Rent, surplus and freight in thousands of US$/day. Only revenue effects are scaled by portfolio share."
         )
-    elif (
-        i == 4
-        and out.name == "outputs"
-        and st.radio(
-            "Investment", ["Historical TMX", "Hypothetical addition"], horizontal=True
-        )
-        == "Historical TMX"
-    ):
+    elif investment == "May 2017 sanction":
+        sanction_view()
+    elif investment == "Historical TMX":
         from pathlib import Path
 
         from .history import valuation
@@ -224,12 +226,37 @@ def render(page, x, out):
             if z.pv.sum() + a["cost"] <= 0:
                 st.warning("Positive operating value required.")
                 return
+            from .advanced import staged
+
+            vol = st.slider("Annual volatility", 0.05, 0.45, 0.2)
+            st.dataframe(pd.Series(option(a, vol)))
+            st.subheader("Staged exercise • weekly transitions, annual decisions")
+            st.caption(
+                "First half uses 45% of full cost. Second half requires another 65% from the next decision onward. Values in real C$M. The haircut is an assumed loss in operating value."
+            )
             st.dataframe(
-                pd.Series(option(a, st.slider("Annual volatility", 0.05, 0.45, 0.2)))
+                pd.Series(
+                    staged(
+                        a,
+                        sigma=vol,
+                        haircut=st.slider("Operating value haircut", 0.0, 0.4, 0.0),
+                    ),
+                    dtype=str,
+                )
             )
     elif i == 7 and out.name == "outputs":
         from . import cge
 
+        if (
+            st.radio(
+                "Experiment",
+                ["Westridge access", "National productivity"],
+                horizontal=True,
+            )
+            == "Westridge access"
+        ):
+            corridor_view()
+            return
         b = cge.benchmark()
         st.markdown(
             "[Statistics Canada 2023 supply and use](https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=3610047801) • five-sector calibration • 2023 CAD millions"
@@ -280,3 +307,105 @@ def render(page, x, out):
                 f"[{r['title']}]({r['source']}) · {r['publication']} · PDF page {r['page']}"
             )
             st.info(r["passage"])
+
+
+def sanction_view():
+    from .sanction import decision, estimate, screen
+
+    st.caption("25 May 2017 • conditional on IPO completion • nominal C$ millions")
+    st.markdown(
+        f"[Decision]({decision['url']}) · [2017 shipper estimate, pp. 83–84]({estimate['archive']}#page=83)"
+    )
+    st.warning(
+        "Reconstruction using the March cash estimate and assumed commercial terms. No internal sponsor hurdle or realised construction data enter the model."
+    )
+    a, b = st.columns(2)
+    opts = {
+        "rate": a.slider("Nominal hurdle", 0.04, 0.15, 0.08, 0.005),
+        "delay": a.slider("Additional years to service", 0, 5, 0),
+        "overrun": a.slider("Remaining cost overrun", 0.0, 1.0, 0.0),
+        "spot_fill": b.slider("Spot space filled", 0.0, 1.0, 0.5),
+        "renewal": b.slider("Expired commitments retained", 0.0, 1.0, 0.5),
+        "fixed_cost": b.slider(
+            "First year fixed operating cost • C$M", 150, 650, 350, 25
+        ),
+    }
+    x, m = screen(**opts)
+    a, b, d = st.columns(3)
+    a.metric("Conditional NPV", f"C${m['NPV']:,.0f}M")
+    b.metric(
+        "Annual IRR", f"{m['IRR']:.2%}" if pd.notna(m["IRR"]) else "Nonstandard flows"
+    )
+    d.metric("Level cash needed per year", f"C${m['break_even_level_FCF']:,.0f}M")
+    st.plotly_chart(
+        px.bar(x, x="year", y="cash", title="Incremental after-tax cash • C$M")
+    )
+    st.caption(
+        "707.5 kb/d contracted across the expanded system. Assumed mix, costs, legacy cash and tax. Last 2017 estimate of remaining cash used here is dated March 31."
+    )
+    st.dataframe(x)
+    st.download_button("Sanction cash flows", x.to_csv(index=False), "sanction.csv")
+
+
+def corridor_view():
+    from .cge import benchmark
+    from .corridor import Corridor, accounts, base_flow, cfg, compare, increment
+
+    st.caption("Canada 2023 • auctioned Westridge access • annual C$ millions")
+    st.markdown(
+        f"[Trans Mountain bid evidence, pp. 39–42]({cfg['url']}#page=39) · [Canadian supply and use](https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=3610047801)"
+    )
+    st.warning(
+        "Scenario for contestable export rights. The bid premium proxies scarcity. Firm service is excluded. Gross household benefit before expansion costs."
+    )
+    a, b = st.columns(2)
+    add = a.slider("Extra contestable access • kb/d", 0, int(increment), 30)
+    elasticity = a.slider("Route transformation elasticity", 2, 45, 25)
+    foreign = b.slider("Foreign share of rent", 0.0, 1.0, 0.0)
+    mobile = b.checkbox("Mobile non-resource capital")
+    premium = b.slider(
+        "Initial scarcity value • C$/bbl", 0.0, 8.0, cfg["premium"], 0.01
+    )
+
+    def scenario(extra):
+        return Corridor(
+            capacity=base_flow + extra,
+            elasticity=elasticity,
+            foreign=foreign,
+            premium=premium,
+        )
+
+    c = scenario(add)
+    t, m = compare(c, mobile=mobile)
+    a, b, d = st.columns(3)
+    a.metric("Flow • kb/d", f"{m['flow']:.2f}")
+    b.metric("Shadow • C$/bbl", f"{m['shadow']:.2f}")
+    d.metric("Household EV", f"C${m['EV']:.2f}M")
+    rows = [
+        dict(added=k, **compare(scenario(k), mobile=mobile)[1])
+        for k in sorted({0, 10, 30, 60, 100, 150, 200, 300, 400, 551, add})
+    ]
+    fig = px.line(
+        pd.DataFrame(rows),
+        x="added",
+        y=["EV", "domestic_rent", "foreign_rent"],
+        markers=True,
+        labels={
+            "added": "Extra access • kb/d",
+            "value": "C$M / year",
+            "variable": "Measure",
+        },
+    )
+    fig.add_vline(x=add, line_dash="dot")
+    st.plotly_chart(fig)
+    st.caption(
+        "EV measures a change. Rent series show levels. Adding them would double count income."
+    )
+    st.dataframe(t)
+    st.dataframe(pd.Series(m, name="Equilibrium"))
+    st.download_button(
+        "Capacity sweep", pd.DataFrame(rows).to_csv(index=False), "corridor.csv"
+    )
+    st.download_button(
+        "Benchmark accounts", accounts(benchmark(), c).to_csv(), "rights_sam.csv"
+    )

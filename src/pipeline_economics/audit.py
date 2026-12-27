@@ -81,3 +81,35 @@ def audit(out: Path, refresh=False):
             }
         )
     pd.DataFrame(rows).to_csv(out / "financial_sources.csv", index=False)
+
+
+def check_exhibit(key, url, sha, pages, out, refresh=False):
+    """Check the exact PDF and anchors before refreshing the local cache."""
+    p = Path("data/raw") / (key + ".bin")
+    p.parent.mkdir(exist_ok=True, parents=True)
+    if refresh or not p.exists():
+        response = requests.get(url, timeout=90)
+        response.raise_for_status()
+        raw = response.content
+    else:
+        raw = p.read_bytes()
+    if hashlib.sha256(raw).hexdigest() != sha:
+        raise ValueError(f"Review changed exhibit {key}")
+    with pymupdf.open(stream=raw, filetype="pdf") as pdf:
+        for page, items in pages.items():
+            text = " ".join(pdf[page - 1].get_text().split())
+            for item in items:
+                if item not in text:
+                    raise ValueError((page, item))
+    if refresh or not p.exists():
+        p.write_bytes(raw)
+    pd.DataFrame(
+        [
+            {
+                "source": url,
+                "sha256": sha,
+                "retrieved": datetime.fromtimestamp(p.stat().st_mtime, UTC).isoformat(),
+                "pages": ",".join(map(str, pages)),
+            }
+        ]
+    ).to_csv(out / f"{key}_source.csv", index=False)

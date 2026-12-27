@@ -18,6 +18,12 @@ Equal-weighted monthly averages. Other has 17 and 23 reported months. Totals com
 
 **Attribution remains uncertain.** The raw narrowing of US$6.68/bbl shrinks to $2.79 using all months. A two-lag intervention regression estimates a conditional impact on the discount of −$0.69/bbl (95% HAC interval −$1.86 to +$0.47). The model allows persistent responses. It cannot identify the nationwide causal gain.
 
+**What did the May 2017 decision look like?** At a nominal 8% hurdle the reconstructed investment case needs C$580m of annual incremental free cash over 30 operating years. Modelled NPV is +C$1.85bn under the assumed service mix and +C$0.21bn without spot revenue. The original issuer disclosed commitments and remaining cash spending. Internal forecasts and hurdle rates remain unobserved. [Sanction and corridor research note](docs/decision.md).
+
+**Which capacity binds?** The Westridge experiment uses 2023 accepted bids and the average auction premium. With 10 kb/d more contestable space the model lowers the shadow value from C$5.51 to C$4.58/bbl while annual rent rises. Sufficient space eliminates scarcity. The 2023 welfare scenario omits investment costs and covers one access channel.
+
+![Owner NPV and simulated Westridge rent](reports/decision.png)
+
 **TMX owner economics depend on timing.** Reconstructed direct costs through 2025 are about C$28.79bn. Against continuing the legacy system, the model gives a 6.65% nominal IRR. At 8%, hindsight NPV at end-2018 is −C$3.87bn. The remaining incremental cash flows at end-2025 are worth +C$27.78bn excluding sunk costs. Contract renewals, tax and early cost timing are modelled. [Financial and national calibration](docs/calibration.md) · [Excel](reports/valuation.xlsx).
 
 **National welfare requires a separate experiment.** With 2023 Statistics Canada supply and use, a hypothetical 2% productivity gain across crude and other pipelines yields C$172–178m of annual equivalent variation across two capital closures. This cannot establish TMX's welfare effect.
@@ -53,6 +59,8 @@ The last command uses installed Edge and loopback port 8537. Generate reports on
 
 ## Architecture
 
+The new decision experiments run independently with `uv run python -m pipeline_economics sanction` and `uv run python -m pipeline_economics corridor`. Append `--audit` to verify their CER exhibits. Rebuild the supplementary chart with `uv run python tools/decision_figure.py`. The PDF and workbook cover the earlier release. Use the research note, exported CSVs and interactive app for the new scenarios.
+
 Run `uv run python -m pipeline_economics historical --audit` for page checks against seven issuer PDFs. Run `uv run python -m pipeline_economics calibrate` for the full national supply-use reconstruction (large download). Both models run from frozen inputs in the regular empirical workflow.
 
 The [Excel owner model](reports/valuation.xlsx) opens independently. Change the amber assumptions to recalculate annual cash, cost recovery, IRR and hurdle sensitivities. The risk sheet is a fixed baseline export. Rebuilding the XLSX is optional and uses Node with @oai/artifact-tool available to `node tools/workbook.mjs`. Python and the dashboard work without that package. The dashboard download supplies the baseline workbook, while the CSV reflects the selected inputs.
@@ -67,6 +75,8 @@ flowchart LR
   C --> E[Illustrative spatial allocation]
   F[Scenario assumptions] --> G[DCF, simulation and option]
   T[TMC accounts and tariff] --> V[Nominal TMX owner valuation] --> J
+  FID[2017 issuer and shipper estimates] --> N[Sanction cash flow] --> J
+  W[Westridge auctions] --> I
   H[Statistics Canada 2023 SAM] --> I[General equilibrium]
   D & E & G & I --> J[Research tables and Streamlit]
   K[PBO PDF] --> L[Local BM25 passages]

@@ -1,0 +1,15 @@
+# Auctioned Westridge export tranche. Physical volumes in kb/d.
+accepted: 27.408
+bid: 55.583
+premium: 5.51
+# 2023 monthly WCS x CAD/USD arithmetic mean. Valuation proxy only.
+barrel: 79.59348262975344
+legacy_dock: 79
+potential_dock: 630
+# Scenario choices
+elasticity: 25
+resource: 0.30
+foreign: 0
+
+url: https://docs2.cer-rec.gc.ca/ll-eng/llisapi.dll/Open/4504248
+sha256: 4d08a87fd66fcb30ca0648c047bde439a5006fb654a04672d889b98b03dea997
