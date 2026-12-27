@@ -1,0 +1,12 @@
+{
+  "rail": "https://www.cer-rec.gc.ca/open/energy/canadian-crude-oil-exports-rail-monthly.csv",
+  "production": "https://www150.statcan.gc.ca/n1/tbl/csv/25100063-eng.zip",
+  "tm": "https://www.cer-rec.gc.ca/open/energy/throughput-capacity/trans-mountain-throughput-and-capacity.csv",
+  "fx": "https://www.bankofcanada.ca/valet/observations/FXUSDCAD/json",
+  "brent": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=MCOILBRENTEU",
+  "trade": "https://www.cer-rec.gc.ca/open/imports-exports/crude-oil-exports-by-destination-monthly.csv",
+  "total": "https://www.cer-rec.gc.ca/open/imports-exports/crude-oil-exports-by-type-monthly.csv",
+  "wti": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=MCOILWTICO",
+  "bvm": "https://open.alberta.ca/api/3/action/package_show?id=bvm-components",
+  "oil": "https://open.alberta.ca/dataset/6dc97b50-5bbb-482d-8dd5-c9b23cd770dc/resource/05caae97-5ccb-43d5-8c31-a59ec86df2f2/download/energyprices.csv"
+}

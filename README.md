@@ -1,0 +1,73 @@
+# Economic Valuation of Western Canadian Crude Oil Pipeline Capacity Expansion
+
+**How much does another barrel of market access buy?** This Python research application uses the Trans Mountain expansion to compare observed market changes, conditional price paths and prospective owner returns. Working research release 0.1.0 by [Iskander Karibzhanov](https://github.com/ikarib), Calgary.
+
+[Executive briefing](reports/brief.pdf) · [Methods and evidence](reports/methods.pdf) · [Technical interview guide](docs/interview_preparation.md) · [Evidence and limitations](docs/sources.md) · [Open work](ROADMAP.md)
+
+## Findings from the 27 December 2026 extract
+
+| Measure | May 2022 – April 2024 | May 2024 – April 2026 |
+|---|---:|---:|
+| WTI less WCS, US$/bbl | 19.54 | 12.86 |
+| Trans Mountain deliveries, kb/d | 339 | 731 |
+| Deliveries / available capacity, % | 102.63 | 83.10 |
+| National crude exports, kb/d | 3,988 | 4,399 |
+| Other destination share, % | 3.22 | 9.34 |
+
+Equal-weighted monthly averages. Other has 17 and 23 reported months. Totals come independently from exports by type. Delivery ratios above 100% are retained for audit. [Sources and definitions](docs/sources.md).
+
+**Attribution remains uncertain.** The raw narrowing of US$6.68/bbl shrinks to $2.79 using all months. A two-lag intervention regression estimates a conditional impact on the discount of −$0.69/bbl (95% HAC interval −$1.86 to +$0.47). The model allows persistent responses. It cannot identify the nationwide causal gain.
+
+**A prospective investment requires its own test.** At 85% utilization a hypothetical 150 kb/d addition breaks even near C$10.52/bbl. The C$9 assumption gives NPV near −C$548 million at 7% real. This is a scenario for a new project. Historical owner returns and Canadian welfare in dollars remain unavailable.
+
+![Executive dashboard](reports/overview.png)
+
+## Reproduce
+
+Run from this directory with uv and Python 3.12. On this workstation the portable executable is one directory above the repo under tooling. PowerShell users can run `$env:Path = "$(Resolve-Path ../tooling);$env:Path"` if uv is absent and that folder exists.
+
+```sh
+uv sync
+uv run python -m pipeline_economics download
+uv run python -m pipeline_economics validate
+uv run python -m pipeline_economics run-all
+uv run pytest
+uv run streamlit run app.py
+```
+
+For an offline demonstration after dependency installation, replace the first three Python analysis commands with `uv run python -m pipeline_economics run-all --demo`. Select the synthetic toggle if empirical files also exist. Demo output is isolated in data/synthetic. No paid service or proprietary model is used.
+
+```sh
+uv run python -c "from pipeline_economics.evidence import collect; collect()"
+uv run --extra ml python -m pipeline_economics run-all --ml
+uv run python tools/brief.py
+uv run python tools/paper.py
+uv run --with playwright python tools/capture.py
+```
+
+The last command uses installed Edge and loopback port 8537. Generate reports only after a complete empirical run with the supplied assumptions. Review dated narrative after refreshing. Use `download --refresh` to replace cached sources after archiving the current raw folder. Some sources can revise earlier releases. CI uses synthetic inputs. Tests requiring the report or observed files skip when absent.
+
+## Architecture
+
+The [Excel owner model](reports/valuation.xlsx) opens independently. Change the amber assumptions to recalculate annual cash, cost recovery, IRR and hurdle sensitivities. The risk sheet is a fixed baseline export. Rebuilding the XLSX is optional and uses Node with @oai/artifact-tool available to `node tools/workbook.mjs`. Python and the dashboard work without that package. The dashboard download supplies the baseline workbook, while the CSV reflects the selected inputs.
+
+After collecting the PBO report, run `uv run python -m pipeline_economics.evaluation`. Twenty hand-checked questions and three negative controls test local retrieval. Top-three page hit rate was 95%, mean reciprocal rank 0.875, first-page relevance 80% and literal answer support 90%. All three negatives returned no passages. A toll assumption question missed the relevant page and equity retrieval missed the requested figure. These are in-sample development checks for one public report. No generative model or external API receives queries.
+
+```mermaid
+flowchart LR
+  A[Alberta / CER / Valet / EIA] --> B[Raw cache and provenance]
+  B --> C[Monthly panel]
+  C --> D[Intervention and forecasts]
+  C --> E[Illustrative spatial allocation]
+  F[Scenario assumptions] --> G[DCF, simulation and option]
+  H[Illustrative SAM] --> I[General equilibrium]
+  D & E & G & I --> J[Research tables and Streamlit]
+  K[PBO PDF] --> L[Local BM25 passages]
+  L --> J
+```
+
+The flat modules in src/pipeline_economics keep each numerical problem independently testable. Inspect outputs/review.csv for measurement discrepancies, intervention.csv for all 36 specifications and predictions.csv for origin-level errors. Assumptions in configs/valuation.yaml concern new capacity only. For the CLI, output files in outputs are replaced on rerun. Run the ML variant last to retain its results.
+
+## Citation and rights
+
+Cite Karibzhanov (2026), *Economic Valuation of Western Canadian Crude Oil Pipeline Capacity Expansion*, version 0.1.0, with extraction date and commit. See CITATION.cff. Proposed MIT terms cover original software. Source data, reports, commercial benchmarks and third-party content remain subject to provider terms. Review figure permissions and author approval before release. No affiliation or endorsement implied.

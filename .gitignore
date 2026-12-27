@@ -1,0 +1,13 @@
+.venv/
+.env*
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+outputs/
+data/raw/
+data/processed/
+data/manual/
+data/synthetic/
+*.egg-info/
+*.inspect.ndjson

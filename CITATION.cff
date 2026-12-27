@@ -1,0 +1,7 @@
+cff-version: 1.2.0
+message: "Cite the software version and source vintage."
+title: "Economic Valuation of Western Canadian Crude Oil Pipeline Capacity Expansion"
+version: 0.1.0
+authors:
+  - family-names: Karibzhanov
+    given-names: Iskander

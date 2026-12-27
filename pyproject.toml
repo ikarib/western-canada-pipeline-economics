@@ -1,0 +1,16 @@
+[project]
+name="pipeline-economics"
+version="0.1.0"
+requires-python=">=3.12,<3.13"
+dependencies=["pandas<3","numpy<3","requests","openpyxl","streamlit","plotly","statsmodels","scikit-learn","numpy-financial","xlsxwriter","matplotlib","reportlab","pymupdf","rank-bm25","pyyaml"]
+
+[project.optional-dependencies]
+ml = [
+    "torch>=2.16.0",
+    "xgboost>=3.5.0",
+]
+[dependency-groups]
+dev=["pytest","ruff"]
+[build-system]
+requires=["hatchling"]
+build-backend="hatchling.build"

@@ -1,0 +1,23 @@
+field,frequency,units,source_or_formula
+Month,monthly,first day,production or observation month
+WCS,monthly,USD/bbl,Alberta Energy Prices then BVM settlement (manual overrides)
+WTI,monthly,USD/bbl,EIA FRED MCOILWTICO
+BRENT,monthly,USD/bbl,EIA FRED MCOILBRENTEU
+CAD_USD,monthly,CAD/USD,mean daily Valet FXUSDCAD
+Discount,monthly,USD/bbl,WTI minus WCS
+Brent_basis,monthly,USD/bbl,BRENT minus WCS
+Flow,monthly,kb/d,CER Trans Mountain deliveries all products
+Capacity,monthly,kb/d,CER available capacity
+Utilization,monthly,percent,100 Flow / Capacity
+Spare,monthly,kb/d,Capacity less Flow
+Total,monthly,kb/d,CER exports by type total
+Heavy,monthly,kb/d,CER exports by type heavy
+Other,monthly,kb/d,CER destination Other
+PADD I to V,monthly,kb/d,CER US districts
+Other_pct,monthly,percent,100 Other / Total
+HHI2,monthly,index,sum squared Other and complement shares
+Mean12,monthly,USD/bbl,trailing 12 mean Discount
+SD12,monthly,USD/bbl,trailing 12 sample std Discount
+Correlation12,monthly,index,trailing WTI WCS correlation
+Rail_exports,monthly,kb/d,CER rail bbl per day divided by 1000
+Production,monthly,kb/d,Statistics Canada 25-10-0063-01 Canada crude oil production in barrels divided by calendar days and 1000
