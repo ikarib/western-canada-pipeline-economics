@@ -49,7 +49,7 @@ def render(page, x, out):
         st.session_state.clear()
         st.rerun()
     investment = ""
-    if i == 4 and out.name == "outputs":
+    if i == 4 and out.name in {"outputs", "dashboard"}:
         investment = st.radio(
             "Investment",
             ["May 2017 sanction", "Historical TMX", "Hypothetical addition"],
@@ -171,7 +171,7 @@ def render(page, x, out):
             "[TMC 2025 accounts, PDF pp. 19–20](https://docs.transmountain.com/Corporate-Reports/TMC-12.31.25-Financial-Statements-Final_EN.pdf#page=19)"
         )
     elif 3 <= i <= 6:
-        if i == 3 and out.name == "outputs":
+        if i == 3 and out.name in {"outputs", "dashboard"}:
             from .history import tariffs
 
             st.subheader("Interim Tariff 123 • May 2026")
@@ -271,7 +271,7 @@ def render(page, x, out):
                     dtype=str,
                 )
             )
-    elif i == 7 and out.name == "outputs":
+    elif i == 7 and out.name in {"outputs", "dashboard"}:
         from . import cge
 
         if (

@@ -1,11 +1,18 @@
+import json
+import sys
 from pathlib import Path
 
 import pandas as pd
 import plotly.express as px
 import streamlit as st
 
+# Community Cloud may install dependencies without installing the local src-layout package.
+source_dir = str(Path(__file__).resolve().parent / "src")
+if source_dir not in sys.path:
+    sys.path.insert(0, source_dir)
+
 from pipeline_economics.data import demo as make_demo
-from pipeline_economics.data import sources, statistics, validate
+from pipeline_economics.data import derive, sources, statistics, validate
 from pipeline_economics.views import extra, render
 
 st.set_page_config(page_title="Western Canada | Market access", layout="wide")
@@ -26,11 +33,14 @@ def sample_panel():
     return make_demo()
 
 
-available = Path("outputs/monthly.csv").is_file()
+local = Path("outputs")
+snapshot = Path("data/dashboard")
+historical = local if (local / "monthly.csv").is_file() else snapshot
+available = (historical / "monthly.csv").is_file()
 demo = st.sidebar.toggle(
     "Synthetic demonstration", value=not available, disabled=not available
 )
-out = Path("data/synthetic" if demo else "outputs")
+out = Path("data/synthetic") if demo else historical
 panel = out / "monthly.csv"
 if demo:
     st.warning("Synthetic demonstration • no historical market observations")
@@ -44,9 +54,21 @@ if demo:
 if panel.is_file():
     x = pd.read_csv(panel, index_col=0, parse_dates=True)
     csv_data = panel.read_bytes()
-    st.sidebar.caption(
-        f"Built {pd.Timestamp.fromtimestamp(panel.stat().st_mtime).date()}"
-    )
+    if out == snapshot:
+        manifest = json.loads((out / "manifest.json").read_bytes())
+        x = derive(x)
+        st.sidebar.caption(
+            f"Historical snapshot | retrieved {manifest['retrieved'][:10]}"
+        )
+        st.sidebar.caption(
+            f"Prices through {x.Discount.last_valid_index():%b %Y} | deliveries through {x.Flow.last_valid_index():%b %Y}"
+        )
+        st.sidebar.markdown((out / "NOTICE.md").read_text(encoding="utf8"))
+    else:
+        label = "Local demonstration" if demo else "Local historical data"
+        st.sidebar.caption(
+            f"{label} | built {pd.Timestamp.fromtimestamp(panel.stat().st_mtime).date()}"
+        )
 else:
     x = sample_panel()
     csv_data = x.to_csv().encode()

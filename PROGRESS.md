@@ -21,3 +21,7 @@
 ## Fresh checkout startup
 
 Streamlit now uses a deterministic synthetic market panel when no monthly CSV exists. Missing demo estimates are cached on demand. Historical panels take precedence and never use synthetic estimates. The fresh-checkout test visits all 15 pages with neither generated directory present. Verified the live overview on a temporary loopback server and passed 27 local tests. Older constant Brent spreads are absorbed by the regression intercept.
+
+## Historical snapshot for Community Cloud
+
+Bundled 203 monthly observations plus model summaries from the December 27 extraction. Local history takes precedence. No manual overrides, raw PDFs or FX series in the release. The builder checks source bytes and URLs. Verified the staged checkout without outputs or synthetic files in a temporary live server. All 30 local tests passed. No remote publishing or deployment performed.

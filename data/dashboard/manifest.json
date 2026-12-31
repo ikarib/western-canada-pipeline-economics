@@ -1,0 +1,147 @@
+{
+  "retrieved": "2026-12-27T12:28:20.415413+00:00",
+  "ml": true,
+  "files": {
+    "monthly.csv": "88c1a1d2e477088635f95cdecd352b25abd0765d4b273a3218c751ec609b6174",
+    "intervention.csv": "ebeeb11a7fc7327dbe79ac1c9de8e5a151a5f13ff4e0cd1f18ee402b31df7bae",
+    "conditional.csv": "8d7209073dcc75475b8ab05e5e79ffd24adbb39d21e53b243d0c9df30acc28a0",
+    "scores.csv": "83eefba8a563e699f87f0db9f51f22f732b00ea9f867b195b759a3443db7b81b"
+  },
+  "sources": [
+    {
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=MCOILWTICO",
+      "sha256": "af337e7ccdbfac34dc100f2d13e9b9af38635c30d00cf159758a20204bf293f5",
+      "retrieved": "2026-12-27T12:05:15.466289+00:00"
+    },
+    {
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=MCOILBRENTEU",
+      "sha256": "3dbd131953b3de629c7e547f5eb6555d299bcaac3e26ba59ec1596b95dbfdd16",
+      "retrieved": "2026-12-27T12:05:14.324041+00:00"
+    },
+    {
+      "url": "https://www.cer-rec.gc.ca/open/energy/throughput-capacity/trans-mountain-throughput-and-capacity.csv",
+      "sha256": "a735c7abda5c9b9c0879cf8efdb8b29b444301473343f3b4c4c7861b78da8e0a",
+      "retrieved": "2026-12-27T12:05:13.630274+00:00"
+    },
+    {
+      "url": "https://www.cer-rec.gc.ca/open/energy/canadian-crude-oil-exports-rail-monthly.csv",
+      "sha256": "6348d58b254a0ffaa613096cc00fc2540fb7dbcfe479906ca4ddf4a966343277",
+      "retrieved": "2026-12-27T12:28:19.835085+00:00"
+    },
+    {
+      "url": "https://www.cer-rec.gc.ca/open/imports-exports/crude-oil-exports-by-destination-monthly.csv",
+      "sha256": "a9516b64c78f0cb92ebe53d955e5edb0e4023b8c3062a01161561300884f5182",
+      "retrieved": "2026-12-27T12:05:13.574875+00:00"
+    },
+    {
+      "url": "https://www.cer-rec.gc.ca/open/imports-exports/crude-oil-exports-by-type-monthly.csv",
+      "sha256": "d2d6a881aceb03ee590375948a06be177f03e69cb7ef2650d3c5e932960b47d1",
+      "retrieved": "2026-12-27T12:05:13.511358+00:00"
+    },
+    {
+      "url": "https://www150.statcan.gc.ca/n1/tbl/csv/25100063-eng.zip",
+      "sha256": "c5e498a6572b6982b31d439bbf83d0483b9c71dfb2efa6b65364604c803d6dcb",
+      "retrieved": "2026-12-27T12:28:20.415413+00:00"
+    },
+    {
+      "url": "https://open.alberta.ca/api/3/action/package_show?id=bvm-components",
+      "sha256": "7d2112ffbabb0a4e6b63a2cbe06393cd21b316b3528026bc22340d46501a4e73",
+      "retrieved": "2026-12-27T12:05:13.767269+00:00"
+    },
+    {
+      "url": "https://open.alberta.ca/dataset/6dc97b50-5bbb-482d-8dd5-c9b23cd770dc/resource/05caae97-5ccb-43d5-8c31-a59ec86df2f2/download/energyprices.csv",
+      "sha256": "bb0c53413e1935140e3dfcdd2ff6748cddaf51ccf1fc5ffee186907c1d94f6a0",
+      "retrieved": "2026-12-27T12:05:13.978210+00:00"
+    },
+    {
+      "url": "https://open.alberta.ca/dataset/f5f003e9-bdb2-42a7-9ed5-a2ee207dcd7e/resource/0cd76794-be33-47a6-a1aa-5bf807bda289/download/bvm-components-2019.pdf",
+      "sha256": "40ab1ea7be581ad152c060f9e3df818dcd21501e07ba130a093b237a71799535",
+      "retrieved": "2026-12-27T12:05:16.555169+00:00"
+    },
+    {
+      "url": "https://open.alberta.ca/dataset/f5f003e9-bdb2-42a7-9ed5-a2ee207dcd7e/resource/1b668cfa-bf36-489e-8470-cbc79572c130/download/bvm-report-december-2017.pdf",
+      "sha256": "fe43ad414576043a0841246c3fd41e4c11394ca1bc8c470c79a310529ead7a21",
+      "retrieved": "2026-12-27T12:05:16.451373+00:00"
+    },
+    {
+      "url": "https://open.alberta.ca/dataset/f5f003e9-bdb2-42a7-9ed5-a2ee207dcd7e/resource/24a7e9c2-dfe0-422a-9dbd-8e937b014052/download/oilsandsbvmcomponents-2013.pdf",
+      "sha256": "d5f5d0bcbf72b3157a9676b55952020694b12b09109e8294181b39c8fcba03cc",
+      "retrieved": "2026-12-27T12:05:16.958917+00:00"
+    },
+    {
+      "url": "https://open.alberta.ca/dataset/f5f003e9-bdb2-42a7-9ed5-a2ee207dcd7e/resource/40eb80f9-bb20-4c9c-8d7f-e3930663674b/download/oilsandsbvm-components2011.pdf",
+      "sha256": "4f5f0961ac5f1c327cc21de95140a976cec57b69828f0e6681c936742acf8bee",
+      "retrieved": "2026-12-27T12:05:17.204337+00:00"
+    },
+    {
+      "url": "https://open.alberta.ca/dataset/f5f003e9-bdb2-42a7-9ed5-a2ee207dcd7e/resource/5bb1a81b-dad8-4274-9a0a-5bccae399aa7/download/albertaoilsandsbvmcomponents.pdf",
+      "sha256": "44743e2b2005cd5024c882954ac835e267fcf200eb783dbb5b91d731449742a0",
+      "retrieved": "2026-12-27T12:05:17.335971+00:00"
+    },
+    {
+      "url": "https://open.alberta.ca/dataset/f5f003e9-bdb2-42a7-9ed5-a2ee207dcd7e/resource/5ed0f232-2914-475e-bbf1-bdaf3c89499c/download/energy-bvm-components-2021.pdf",
+      "sha256": "f853e4faff503f7c9e59bf645b57b46bd5dbe98f97b89e98903bba37c90eb680",
+      "retrieved": "2026-12-27T12:05:16.539688+00:00"
+    },
+    {
+      "url": "https://open.alberta.ca/dataset/f5f003e9-bdb2-42a7-9ed5-a2ee207dcd7e/resource/6fcc8c73-3c73-48ac-aca8-5260102d1422/download/energy-bvm-components-2022.pdf",
+      "sha256": "6ef2c2eba6b16bb4f0ad3ce74f433717d5b9f30f6f4d7474eeccba6735e84764",
+      "retrieved": "2026-12-27T12:05:15.972879+00:00"
+    },
+    {
+      "url": "https://open.alberta.ca/dataset/f5f003e9-bdb2-42a7-9ed5-a2ee207dcd7e/resource/7053a46b-6107-4442-a694-b8194cf4595b/download/oilsandsbvmcomponents-2015.pdf",
+      "sha256": "dbedaf3ba3eaf63f86b1a2ad5897256bf49d518c2bf9ef7f4db26e724acd7fe6",
+      "retrieved": "2026-12-27T12:05:16.911181+00:00"
+    },
+    {
+      "url": "https://open.alberta.ca/dataset/f5f003e9-bdb2-42a7-9ed5-a2ee207dcd7e/resource/8c6b3749-6e7e-4f4f-a505-62f66a6283e1/download/oilsandsbvmcomponents-2014.pdf",
+      "sha256": "b687fcd17e447ded9f3fb6d70e239799262928343e6b690ed93aac211ecb85e3",
+      "retrieved": "2026-12-27T12:05:16.863446+00:00"
+    },
+    {
+      "url": "https://open.alberta.ca/dataset/f5f003e9-bdb2-42a7-9ed5-a2ee207dcd7e/resource/9d158872-4040-49fc-baac-c5aeea9dd77f/download/december-production-alberta-oil-sands-bvm-components-january-2011.pdf",
+      "sha256": "e3ce6131bc91d626e2513620cc0c84579fd21a73b37b288a138f30c8f3206f81",
+      "retrieved": "2026-12-27T12:05:17.045305+00:00"
+    },
+    {
+      "url": "https://open.alberta.ca/dataset/f5f003e9-bdb2-42a7-9ed5-a2ee207dcd7e/resource/b2aed7a2-acee-4ba7-bce7-35f2a4c15ba5/download/em-bvm-components-2026.pdf",
+      "sha256": "7ab8d01e462a557f91d0c18420fcf9ad8ae81beec2d4bc4f90b21fbe0a6b326a",
+      "retrieved": "2026-12-27T12:05:16.069558+00:00"
+    },
+    {
+      "url": "https://open.alberta.ca/dataset/f5f003e9-bdb2-42a7-9ed5-a2ee207dcd7e/resource/c2192e0e-1efb-471c-8383-cfa1eb4abbd6/download/enr-bvm-components-2023.pdf",
+      "sha256": "b783b6bc8cd4cf150f5ccddb0379ebbfbbe027b475d829bb3f8c6c901b85b877",
+      "retrieved": "2026-12-27T12:05:16.069558+00:00"
+    },
+    {
+      "url": "https://open.alberta.ca/dataset/f5f003e9-bdb2-42a7-9ed5-a2ee207dcd7e/resource/c43dfc6e-7381-489a-a42f-cd3a16db9819/download/oilsandsbvmcomponents-2012.pdf",
+      "sha256": "ff1ae0ae1a4306a431edab36c1ead9f9bfe88a034e0a96039c8489b2547882ec",
+      "retrieved": "2026-12-27T12:05:16.976659+00:00"
+    },
+    {
+      "url": "https://open.alberta.ca/dataset/f5f003e9-bdb2-42a7-9ed5-a2ee207dcd7e/resource/cac15309-c725-451c-b4bc-837153a8f81c/download/201812-bvm-report.pdf",
+      "sha256": "d504bec78c70e19d523cf91b6e15a1c236d14ed6749d8342d16077c137955b68",
+      "retrieved": "2026-12-27T12:05:16.356136+00:00"
+    },
+    {
+      "url": "https://open.alberta.ca/dataset/f5f003e9-bdb2-42a7-9ed5-a2ee207dcd7e/resource/cb3164c6-4131-476a-b68a-b127e5dd1500/download/em-bvm-components-2025.pdf",
+      "sha256": "30f0efaaadd128f265a03ed85ad64691ae792a23238d272f7d9cbc750e025172",
+      "retrieved": "2026-12-27T12:05:15.957005+00:00"
+    },
+    {
+      "url": "https://open.alberta.ca/dataset/f5f003e9-bdb2-42a7-9ed5-a2ee207dcd7e/resource/dea58eee-def4-4bf5-84ff-ddca061ccc22/download/em-bvm-components-2024.pdf",
+      "sha256": "fbf6c14abb235448ad2254fbdf5595bb689118900f8b0f579d1cd57089e20fe6",
+      "retrieved": "2026-12-27T12:05:16.142849+00:00"
+    },
+    {
+      "url": "https://open.alberta.ca/dataset/f5f003e9-bdb2-42a7-9ed5-a2ee207dcd7e/resource/e02a5643-ab02-4e62-ac40-4adf2e0ef3a2/download/energy-bvm-components-2020.pdf",
+      "sha256": "c4fb7722581b23a7a89844689497c18c515bd53d2c7b682fd50f1342d5625f2a",
+      "retrieved": "2026-12-27T12:05:16.512092+00:00"
+    },
+    {
+      "url": "https://open.alberta.ca/dataset/f5f003e9-bdb2-42a7-9ed5-a2ee207dcd7e/resource/f0849d73-9483-4791-baf2-b79c1360cd3a/download/oilsandsbvmcomponents-2016.pdf",
+      "sha256": "8d61f9067fd4bcf7b22eb9917138bdb0880ab8fba33ec8b059955bbfe31d9a5c",
+      "retrieved": "2026-12-27T12:05:16.784404+00:00"
+    }
+  ]
+}

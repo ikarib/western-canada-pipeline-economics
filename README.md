@@ -41,7 +41,24 @@ uv sync
 uv run streamlit run app.py
 ```
 
-The dashboard opens with historical markets when outputs/monthly.csv exists. Otherwise it starts in clearly labelled synthetic mode. It uses data/synthetic/monthly.csv if available or generates the seeded panel in memory. The demo computes missing intervention and forecast results on first use and caches them. Forecasting may take a moment. No market downloads or generated folders are required at startup. The optional document search needs its local PBO report. The empirical TMX and national calibration views appear in historical mode.
+The app uses local outputs/monthly.csv first, then the versioned [historical snapshot](data/dashboard/). With neither present, it starts in synthetic mode. Use the sidebar to switch to a labelled demonstration at any time. Historical results and synthetic inputs remain separate. The optional regulatory document search requires a local PBO report.
+
+### Streamlit Community Cloud
+
+After pushing the reviewed changes, choose repository `ikarib/western-canada-pipeline-economics`, branch `main`, entry point `app.py` and **Python 3.12** under Advanced settings. [Deployment instructions](https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app/deploy) · [Dependency handling](https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app/app-dependencies). Keep uv.lock and pyproject.toml at the repository root. Existing apps tracking this branch can pick up the commit directly. Confirm the sidebar reads **Historical snapshot** and check the series end dates. No secrets, scheduled jobs or source downloads are required to show this vintage.
+
+The snapshot is frozen. [Attribution](data/dashboard/NOTICE.md) · [Source URLs, retrieval times and SHA-256 checks](data/dashboard/manifest.json). The bundle contains public monthly market inputs, an intervention table, a conditional price path and forecast scores. The application derives spreads, utilization, concentration and rolling statistics from the inputs. The sample omits exchange rates, confidential imports, individual predictions and raw publications. Only the market series are observations. Model estimates and hypothetical scenarios retain their own interpretation.
+
+Refresh locally in a clean checkout without manual prices after checking provider terms. Use the following commands.
+
+```sh
+uv run python -m pipeline_economics download --refresh
+uv run --extra ml python -m pipeline_economics.snapshot --ml
+uv run pytest
+git diff -- data/dashboard
+```
+
+Review revised observations, attributions and dated findings before committing data/dashboard. The builder rejects unlisted price reports and manual overrides. The optional ML dependencies run on the build machine. The deployed app reads the scores. The full research run writes only local outputs and does not refresh the release.
 
 ## Reproduce historical results
 
@@ -66,7 +83,7 @@ uv run python tools/paper.py
 uv run --with playwright python tools/capture.py
 ```
 
-The last command uses installed Edge and loopback port 8537. Generate reports only after a complete empirical run with the supplied assumptions. Review dated narrative after refreshing. Use `download --refresh` to replace cached sources after archiving the current raw folder. Some sources can revise earlier releases. CI uses synthetic inputs. Tests requiring the report or observed files skip when absent.
+The last command uses installed Edge and loopback port 8537. Generate reports only after a complete empirical run with the supplied assumptions. Review dated narrative after refreshing. Use `download --refresh` to replace cached sources after archiving the current raw folder. Some sources can revise earlier releases. CI exercises synthetic inputs and the tracked historical snapshot. Tests requiring the report or observed files skip when absent.
 
 ## Architecture
 
