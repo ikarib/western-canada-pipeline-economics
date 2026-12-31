@@ -32,7 +32,18 @@ Equal-weighted monthly averages. Other has 17 and 23 reported months. Totals com
 
 ![Executive dashboard](reports/overview.png)
 
-## Reproduce
+## Launch the dashboard on a fresh clone
+
+From the repository root with Python 3.12 and uv installed, run
+
+```sh
+uv sync
+uv run streamlit run app.py
+```
+
+The dashboard opens with historical markets when outputs/monthly.csv exists. Otherwise it starts in clearly labelled synthetic mode. It uses data/synthetic/monthly.csv if available or generates the seeded panel in memory. The demo computes missing intervention and forecast results on first use and caches them. Forecasting may take a moment. No market downloads or generated folders are required at startup. The optional document search needs its local PBO report. The empirical TMX and national calibration views appear in historical mode.
+
+## Reproduce historical results
 
 Run from this directory with uv and Python 3.12. On this workstation the portable executable is one directory above the repo under tooling. PowerShell users can run `$env:Path = "$(Resolve-Path ../tooling);$env:Path"` if uv is absent and that folder exists.
 
@@ -45,7 +56,7 @@ uv run pytest
 uv run streamlit run app.py
 ```
 
-For an offline demonstration after dependency installation, replace the first three Python analysis commands with `uv run python -m pipeline_economics run-all --demo`. Select the synthetic toggle if empirical files also exist. Demo output is isolated in data/synthetic. No paid service or proprietary model is used.
+To precompute optional demo CSVs after dependency installation, run `uv run python -m pipeline_economics run-all --demo`. Select the synthetic toggle if empirical files also exist. Demo output is isolated in data/synthetic. No paid service or proprietary model is used.
 
 ```sh
 uv run python -c "from pipeline_economics.evidence import collect; collect()"

@@ -17,3 +17,7 @@
 - Phase 3. Verified the May 25 conditional decision manually after HTTP 403 on automated retrieval. Audited the original March estimate inside a later CER filing. The reference case yields +C$1.85bn at 8% with C$6.2bn pending. Route mix and costs remain assumptions. The combined stress yields −C$3.22bn.
 - Phase 4. Added Westridge auction access, resource income and foreign remittances to the national model. Audited bid and premium observations. Reviewed 70 equilibria and both capital closures. Sufficient access eliminates rent. Gross EV depends materially on route substitution. The separate future-project lattice now supports staging and annual decisions with up to 104 transitions per year in the exported comparison.
 - Phase 6. Added [research note](docs/decision.md), figure, dashboard controls and branch tests. Fixed a dashboard indentation error exposed by AppTest. Both new PDF audits, locked ML run, Ruff and 26 tests passed locally. Existing PDFs and XLSX retain their previous coverage. No deployment or publication.
+
+## Fresh checkout startup
+
+Streamlit now uses a deterministic synthetic market panel when no monthly CSV exists. Missing demo estimates are cached on demand. Historical panels take precedence and never use synthetic estimates. The fresh-checkout test visits all 15 pages with neither generated directory present. Verified the live overview on a temporary loopback server and passed 27 local tests. Older constant Brent spreads are absorbed by the regression intercept.

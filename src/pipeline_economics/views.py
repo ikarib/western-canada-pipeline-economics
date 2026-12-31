@@ -21,6 +21,28 @@ extra = [
 ]
 
 
+@st.cache_data(max_entries=2, show_spinner="Estimating synthetic intervention models…")
+def demo_estimates(x):
+    from .analysis import intervention
+
+    table, cf = intervention(x)
+    return table, cf.reset_index()
+
+
+@st.cache_data(max_entries=2, show_spinner="Evaluating synthetic forecasts…")
+def demo_scores(x):
+    from pathlib import Path
+    from tempfile import TemporaryDirectory
+
+    from .forecast import forecast
+
+    with TemporaryDirectory() as folder:
+        output = Path(folder)
+        forecast(x, output)
+        path = output / "scores.csv"
+        return pd.read_csv(path) if path.exists() else pd.DataFrame()
+
+
 def render(page, x, out):
     i = extra.index(page)
     if st.button("Reset assumptions"):
@@ -40,10 +62,15 @@ def render(page, x, out):
                 {0: 0, 1: 1, 8: 2}[i]
             ]
         )
-        if not path.exists():
+        if path.is_file():
+            z = pd.read_csv(path)
+        elif out.name == "synthetic":
+            z = demo_scores(x) if i == 8 else demo_estimates(x)[i]
+        else:
+            z = pd.DataFrame()
+        if z.empty:
             st.info("No estimates available. Check coverage and run-all.")
             return
-        z = pd.read_csv(path)
         if i == 0:
             st.write(
                 "Change in discount, US$/bbl. Six-lag HAC bounds. Last three columns report diagnostic p-values. A post indicator cannot isolate capacity shocks."

@@ -3,24 +3,9 @@
 import argparse
 from pathlib import Path
 
-import numpy as np
 import pandas as pd
 
-from .data import build, cut, derive, download, raw, validate
-
-
-def demo():
-    rng = np.random.default_rng(17)
-    x = pd.DataFrame(index=pd.date_range("2010-01", "2025-12", freq="MS"))
-    x["WTI"] = 70 + rng.normal(0, 7, len(x))
-    x["BRENT"] = x.WTI + 4
-    x["WCS"] = x.WTI - rng.normal(15, 3, len(x))
-    x["Capacity"] = np.where(x.index >= cut, 890, 300)
-    x["Flow"] = x.Capacity * rng.uniform(0.7, 0.99, len(x))
-    x["Total"] = 3500
-    x["Other"] = rng.uniform(80, 300, len(x))
-    x["Heavy"] = 2600
-    return derive(x)
+from .data import build, cut, demo, download, raw, statistics, validate
 
 
 def main():
@@ -88,9 +73,7 @@ def main():
     out.mkdir(parents=True, exist_ok=True)
     x.to_csv(out / "monthly.csv")
     check.to_csv(out / "coverage.csv")
-    x.groupby(np.where(x.index >= cut, "post", "pre")).describe(
-        percentiles=[0.05, 0.25, 0.5, 0.75, 0.95]
-    ).T.to_csv(out / "statistics.csv")
+    statistics(x).to_csv(out / "statistics.csv")
     x.groupby(x.index.month).mean().to_csv(out / "seasonal.csv")
     x.loc[x.Utilization > 100].to_csv(out / "review.csv")
     print(x.loc["2022-05":"2026-04"].groupby(lambda d: d >= cut).mean().T)

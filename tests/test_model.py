@@ -1,8 +1,8 @@
 import numpy as np
 import pytest
 
-from pipeline_economics.__main__ import demo
 from pipeline_economics.analysis import equilibrium, scenarios
+from pipeline_economics.data import demo
 
 
 def test_equilibrium():

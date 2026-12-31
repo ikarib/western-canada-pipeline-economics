@@ -207,3 +207,26 @@ def validate(x):
     return x.agg(["count", "min", "max"]).T.assign(
         last=x.apply(lambda c: c.last_valid_index())
     )
+
+
+def statistics(x: pd.DataFrame) -> pd.DataFrame:
+    """Use the same descriptive windows in the CLI and dashboard."""
+    return (
+        x.groupby(np.where(x.index >= cut, "post", "pre"))
+        .describe(percentiles=[0.05, 0.25, 0.5, 0.75, 0.95])
+        .T
+    )
+
+
+def demo():
+    rng = np.random.default_rng(17)
+    x = pd.DataFrame(index=pd.date_range("2010-01", "2025-12", freq="MS"))
+    x["WTI"] = 70 + rng.normal(0, 7, len(x))
+    x["WCS"] = x.WTI - rng.normal(15, 3, len(x))
+    x["Capacity"] = np.where(x.index >= cut, 890, 300)
+    x["Flow"] = x.Capacity * rng.uniform(0.7, 0.99, len(x))
+    x["Total"] = 3500
+    x["Other"] = rng.uniform(80, 300, len(x))
+    x["Heavy"] = 2600
+    x["BRENT"] = x.WTI + rng.normal(4, 1, len(x))
+    return derive(x)

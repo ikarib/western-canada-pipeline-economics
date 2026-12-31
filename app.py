@@ -4,7 +4,8 @@ import pandas as pd
 import plotly.express as px
 import streamlit as st
 
-from pipeline_economics.data import sources
+from pipeline_economics.data import demo as make_demo
+from pipeline_economics.data import sources, statistics, validate
 from pipeline_economics.views import extra, render
 
 st.set_page_config(page_title="Western Canada | Market access", layout="wide")
@@ -18,26 +19,42 @@ pages = [
 ]
 pages.extend(extra)
 page = st.sidebar.radio("Research", pages)
+
+
+@st.cache_data(show_spinner=False)
+def sample_panel():
+    return make_demo()
+
+
+available = Path("outputs/monthly.csv").is_file()
 demo = st.sidebar.toggle(
-    "Synthetic demonstration", value=not Path("outputs/monthly.csv").exists()
+    "Synthetic demonstration", value=not available, disabled=not available
 )
 out = Path("data/synthetic" if demo else "outputs")
-if not (out / "monthly.csv").exists():
-    st.info(
-        "Run uv run python -m pipeline_economics run-all" + (" --demo" if demo else "")
-    )
-    st.stop()
-x = pd.read_csv(out / "monthly.csv", index_col=0, parse_dates=True)
+panel = out / "monthly.csv"
 if demo:
-    st.warning("Synthetic demonstration • no historical observations")
+    st.warning("Synthetic demonstration • no historical market observations")
+    if not available:
+        st.sidebar.caption(
+            "To enable historical markets, run these commands from the project root and refresh."
+        )
+        st.sidebar.code(
+            "uv run python -m pipeline_economics download\nuv run python -m pipeline_economics run-all"
+        )
+if panel.is_file():
+    x = pd.read_csv(panel, index_col=0, parse_dates=True)
+    csv_data = panel.read_bytes()
+    st.sidebar.caption(
+        f"Built {pd.Timestamp.fromtimestamp(panel.stat().st_mtime).date()}"
+    )
+else:
+    x = sample_panel()
+    csv_data = x.to_csv().encode()
+    st.sidebar.caption("Generated locally • synthetic market data")
 st.caption("MARKET ACCESS    /    WESTERN CANADIAN CRUDE    •    " + page.upper())
 st.title(page if page != pages[0] else "What changed after TMX?")
 st.sidebar.download_button(
-    "Download monthly CSV", (out / "monthly.csv").read_bytes(), "monthly.csv"
-)
-st.sidebar.caption(
-    "Built "
-    + str(pd.Timestamp.fromtimestamp((out / "monthly.csv").stat().st_mtime).date())
+    "Download monthly CSV", csv_data, "synthetic_monthly.csv" if demo else "monthly.csv"
 )
 
 
@@ -109,7 +126,9 @@ elif page == pages[1]:
         "Discounts and 12-month WTI basis volatility",
         "US$/bbl",
     )
-    st.dataframe(pd.read_csv(out / "statistics.csv"))
+    st.dataframe(
+        statistics(x).reset_index(), alt="Market statistics before and after May 2024"
+    )
 elif page == pages[2]:
     chart(
         "Capacity Flow Spare", "Available capacity, deliveries and difference", "kb/d"
@@ -133,7 +152,10 @@ elif page == pages[4]:
     st.write(
         "Monthly WTI spot less provincial WCS settlement proxy. Different pricing windows can move this spread. No interpolation. One cubic metre equals 6.28981 barrels."
     )
-    st.dataframe(pd.read_csv(out / "coverage.csv"))
+    st.dataframe(
+        validate(x).reset_index(),
+        alt="Monthly coverage, ranges and last available dates",
+    )
     for k, u in sources.items():
         st.markdown(f"[{k}]({u})")
 else:

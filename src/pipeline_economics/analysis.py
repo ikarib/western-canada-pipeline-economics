@@ -40,6 +40,9 @@ def intervention(x):
         )
         for lag in range(1, 7):
             w = Z.drop(columns=["Discount"] + [f"L{i}" for i in range(lag + 1, 7)])
+            # Older synthetic panels have a constant Brent premium, absorbed by the intercept.
+            if np.ptp(w["world"].to_numpy()) < 1e-10:
+                w = w.drop(columns="world")
             model = sm.OLS(Z.Discount, w).fit(cov_type="HAC", cov_kwds={"maxlags": 6})
             lo, hi = model.conf_int().loc["post"]
             rows.append(
